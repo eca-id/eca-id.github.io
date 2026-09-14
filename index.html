@@ -57,29 +57,9 @@ a{text-decoration:none;color:inherit}
   <h1>Rak Perpustakaan</h1>
   <p>Pilih rak — setiap bagian berisi referensi dan praktik untuk dikembangkan bersama.</p>
   <div class="grid">
-    <a href="proyekan/index.html" class="card">
-      <div class="card-ico">🛠️</div>
-      <div class="card-label">Tim Proyekan</div>
-      <div class="card-desc">Code &amp; command yang sering digunakan di berbagai stack.</div>
-    </a>
-    <a href="pengajar/index.html" class="card">
-      <div class="card-ico">🧑‍🏫</div>
-      <div class="card-label">Tim Pengajar</div>
-      <div class="card-desc">Sektor industri Indonesia — korelasi dengan modul ERP.</div>
-    </a>
-    <a href="pemasaran/index.html" class="card">
-      <div class="card-ico">📢</div>
-      <div class="card-label">Tim Pemasaran</div>
-      <div class="card-desc">Siklus penawaran — rute positif, negatif, dan edge case.</div>
-    </a>
-    <a href="mitra/index.html" class="card">
-      <div class="card-ico">🤝</div>
-      <div class="card-label">Mitra</div>
-      <div class="card-desc">Mitra yang telah berkolaborasi dalam ekosistem.</div>
-    </a>
     <a href="todolist/index.html" class="card card-wide">
       <div class="card-ico">🏢</div>
-      <div class="card-label" id="kelolLabel">Kelola Alteco</div>
+      <div class="card-label" id="kelolLabel">Kelola ECA</div>
     </a>
   </div>
 </div>
@@ -89,7 +69,7 @@ a{text-decoration:none;color:inherit}
 <script>
 (function(){
   try{
-    const d=JSON.parse(localStorage.getItem('rakperpus_alteco_v2'));
+    const d=JSON.parse(localStorage.getItem('rakperpus_eca_v2'));
     if(d&&d.orgName) document.getElementById('kelolLabel').textContent='Kelola '+d.orgName;
   }catch{}
 })();

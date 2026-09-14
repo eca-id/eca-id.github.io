@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Kelola Alteco</title>
+<title>Kelola ECA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <style>
@@ -528,8 +528,8 @@ body.is-admin .project-access, body.is-viewer .project-access{display:flex!impor
     Kembali
   </a>
   <button class="hamburger-btn" id="sidebarToggle">☰</button>
-  <span class="nav-title admin-only" id="navOrgName" style="margin-left:4px;cursor:pointer;border-bottom:1px dashed transparent;transition:border-color .15s" title="Klik untuk edit nama organisasi">Alteco</span>
-  <span class="nav-title viewer-only" id="navOrgNameView" style="margin-left:4px">Alteco</span>
+  <span class="nav-title admin-only" id="navOrgName" style="margin-left:4px;cursor:pointer;border-bottom:1px dashed transparent;transition:border-color .15s" title="Klik untuk edit nama organisasi">PT Era Cerdas Akselerasi</span>
+  <span class="nav-title viewer-only" id="navOrgNameView" style="margin-left:4px">PT Era Cerdas Akselerasi</span>
   <span class="nav-spacer"></span>
   <span class="nav-role-badge" id="roleBadge">—</span>
   <button class="bell-btn" id="bellBtn" title="Notifikasi hari ini">
@@ -663,21 +663,21 @@ body.is-admin .project-access, body.is-viewer .project-access{display:flex!impor
 /* ══════════════════════════════════════════
    CONFIG
 ══════════════════════════════════════════ */
-const PASS_VIEW  = '20251208';
+const PASS_VIEW  = '20260810';
 const PASS_ADMIN = '19950328';
-const LS_KEY     = 'rakperpus_alteco_v2';
+const LS_KEY     = 'rakperpus_eca_v2';
 const ALL        = '__all__';
 const ONESIGNAL_APP_ID = 'b03c4a75-c2b0-4de5-ab9c-cb5aa2f58cd2';
 
 /* ── Gist config ── */
-const GIST_ID   = '6bf5ebb0397393324168d3dd14c018c8';
-const GIST_FILE = 'alteco-data.json';
-const WORKER_URL= 'https://alteco-writer.dionisiusn1.workers.dev';
+const GIST_ID   = 'a4a437da734722cc92ea379bd7f43086';
+const GIST_FILE = 'eca-data.json';
+const WORKER_URL= '';
 
 /* ══════════════════════════════════════════
    STATE
 ══════════════════════════════════════════ */
-let db = {kelompoks:[],members:[],tasks:[],assets:[],orgName:'Alteco',events:[],settings:{pushNotifEnabled:false,notifTime:'07:00'}};
+let db = {kelompoks:[],members:[],tasks:[],assets:[],orgName:'PT Era Cerdas Akselerasi',events:[],settings:{pushNotifEnabled:false,notifTime:'07:00'}};
 let role         = null;   /* 'viewer' | 'admin' */
 let unlockedProjects = new Map(); /* projectId → {memberName, memberId} — unlocked via inline form */
 let activeId     = null;   /* null | ALL | memberId */
@@ -705,7 +705,7 @@ function touch(item){ item.updatedAt=Date.now(); return item; }
 
 function migrate(d){
   d.kelompoks=d.kelompoks.map((k,i)=>Object.assign({parentId:null,order:i,updatedAt:0,joinable:true,jumlah:null},k));
-  if(!d.orgName) d.orgName='Alteco';
+  if(!d.orgName) d.orgName='PT Era Cerdas Akselerasi';
   if(!d.assets) d.assets=[];
   if(!d.events) d.events=[];
   if(!d.projects) d.projects=[];
@@ -846,7 +846,7 @@ window.addEventListener('beforeunload',()=>{
   setTimeout(()=>overlay.style.display='none',300);
 
   /* Update gate org name */
-  document.getElementById('gateOrg').textContent=db.orgName||'Alteco';
+  document.getElementById('gateOrg').textContent=db.orgName||'PT Era Cerdas Akselerasi';
 
   const gate=document.getElementById('gate');
   const inp=document.getElementById('gateInput');
@@ -854,11 +854,11 @@ window.addEventListener('beforeunload',()=>{
   const err=document.getElementById('gateErr');
 
   /* Restore session */
-  const stored=sessionStorage.getItem('rak_alteco_role');
+  const stored=sessionStorage.getItem('rak_eca_role');
   if(stored==='admin'||stored==='viewer'){
     role=stored;
     try{
-      const up=localStorage.getItem('alteco_unlocked_projects');
+      const up=localStorage.getItem('eca_unlocked_projects');
       if(up) unlockedProjects=new Map(JSON.parse(up));
     }catch{}
     gate.classList.add('hidden'); applyRole(); return;
@@ -873,11 +873,11 @@ window.addEventListener('beforeunload',()=>{
   function attempt(){
     const val=inp.value.trim();
     if(val===PASS_ADMIN){
-      role='admin'; sessionStorage.setItem('rak_alteco_role','admin');
+      role='admin'; sessionStorage.setItem('rak_eca_role','admin');
       gate.classList.add('hidden'); applyRole();
     }
     else if(val===PASS_VIEW){
-      role='viewer'; sessionStorage.setItem('rak_alteco_role','viewer');
+      role='viewer'; sessionStorage.setItem('rak_eca_role','viewer');
       gate.classList.add('hidden'); applyRole();
     }
     else {
@@ -892,14 +892,14 @@ window.addEventListener('beforeunload',()=>{
 })();
 
 function syncOrgName(){
-  const name=db.orgName||'Alteco';
+  const name=db.orgName||'PT Era Cerdas Akselerasi';
   document.getElementById('navOrgName').textContent=name;
   document.getElementById('navOrgNameView').textContent=name;
   document.title='Kelola '+name;
 }
 
 function saveUnlocked(){
-  localStorage.setItem('alteco_unlocked_projects', JSON.stringify([...unlockedProjects.entries()]));
+  localStorage.setItem('eca_unlocked_projects', JSON.stringify([...unlockedProjects.entries()]));
 }
 
 function applyRole(){
@@ -920,7 +920,7 @@ function applyRole(){
 document.getElementById('navOrgName').addEventListener('click',()=>{
   if(role!=='admin') return;
   const el=document.getElementById('navOrgName');
-  const cur=db.orgName||'Alteco';
+  const cur=db.orgName||'PT Era Cerdas Akselerasi';
   const val=prompt('Nama organisasi:',cur);
   if(!val||!val.trim()||val.trim()===cur) return;
   db.orgName=val.trim();
@@ -1642,7 +1642,7 @@ document.getElementById('btnInfoView').addEventListener('click',()=>{
     iv.style.display='flex';
     document.getElementById('btnInfoView').classList.add('active');
     renderSidebar(); renderInfo();
-    localStorage.setItem('alteco_info_read_ts', Date.now().toString());
+    localStorage.setItem('eca_info_read_ts', Date.now().toString());
     updateBellBadge();
   }
 });
@@ -1760,7 +1760,7 @@ function renderOrgChart(){
   /* Root node */
   const rootEl=document.createElement('div');
   rootEl.className='org-root-node';
-  rootEl.textContent=db.orgName||'Alteco';
+  rootEl.textContent=db.orgName||'PT Era Cerdas Akselerasi';
   rootEl.style.cssText=`position:absolute;top:${PAD}px;left:50%;transform:translateX(-50%)`;
   canvas.appendChild(rootEl);
 
@@ -1874,7 +1874,7 @@ function openModal(mode, ctx){
         <div class="repeater-fields">
           <input class="form-input rk-name" type="text" placeholder="Nama kelompok" maxlength="60"/>
           <select class="form-select rk-parent">
-            <option value="">— ${esc(db.orgName||'Alteco')} —</option>
+            <option value="">— ${esc(db.orgName||'PT Era Cerdas Akselerasi')} —</option>
             ${allParentOpts()}
           </select>
           <button class="repeater-del" title="Hapus baris">✕</button>
@@ -1923,7 +1923,7 @@ function openModal(mode, ctx){
       <div class="form-group">
         <label class="form-label">Di bawah kelompok <span style="color:var(--dim);font-weight:400;text-transform:none">(opsional)</span></label>
         <select class="form-select" id="fi-parent">
-          <option value="">— ${esc(db.orgName||'Alteco')} —</option>
+          <option value="">— ${esc(db.orgName||'PT Era Cerdas Akselerasi')} —</option>
           ${parentOpts}
         </select>
       </div>
@@ -3807,7 +3807,7 @@ async function forceSendNotif(btn){
     const DAY_NAMES   = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
     const MONTH_NAMES = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Ags','Sep','Okt','Nov','Des'];
     const REC_LABELS  = { harian:'setiap hari', mingguan:'setiap minggu', bulanan:'setiap bulan', tahunan:'setiap tahun' };
-    const orgName = db.orgName || 'Alteco';
+    const orgName = db.orgName || 'PT Era Cerdas Akselerasi';
 
     function timeLabel(ev){
       if(ev.type === 'recurring') return REC_LABELS[ev.recurrence] || 'berulang';
@@ -3883,7 +3883,7 @@ function getTodayEvents(){
 }
 
 function updateBellBadge(){
-  const lastRead = parseInt(localStorage.getItem('alteco_info_read_ts')||'0');
+  const lastRead = parseInt(localStorage.getItem('eca_info_read_ts')||'0');
   const unread = (db.events||[]).filter(ev=>!ev.deleted&&Math.max(ev.createdAt||0, ev.updatedAt||0)>lastRead).length;
   const badge = document.getElementById('bellBadge');
   if(!badge) return;
@@ -3895,7 +3895,7 @@ function checkLocalNotif(){
   if(db.settings?.pushNotifEnabled) return;
   if(!('Notification' in window)) return;
   const today = new Date().toISOString().slice(0,10);
-  const lastKey = 'alteco_notif_date';
+  const lastKey = 'eca_notif_date';
   if(localStorage.getItem(lastKey)===today) return;
 
   const todayEvents = getTodayEvents();
@@ -3904,7 +3904,7 @@ function checkLocalNotif(){
   function showNotifs(){
     localStorage.setItem(lastKey, today);
     todayEvents.forEach(ev=>{
-      new Notification('📌 Alteco — '+ev.title, {
+      new Notification('📌 ECA — '+ev.title, {
         body: ev.desc||'Event hari ini',
         icon: '/favicon.ico'
       });
