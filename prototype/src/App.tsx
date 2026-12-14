@@ -5,6 +5,7 @@ import { LogisticsPage } from "./pages/LogisticsPage";
 import { MasterPage } from "./pages/MasterPage";
 import { MemoReturnPage } from "./pages/MemoReturnPage";
 import { OrgPage } from "./pages/OrgPage";
+import { ReportsPage } from "./pages/ReportsPage";
 import { RulesPage } from "./pages/RulesPage";
 import { SalesStandardPage } from "./pages/SalesStandardPage";
 import { SimPage } from "./pages/SimPage";
@@ -23,6 +24,7 @@ export default function App() {
           <Route path="/special" element={<SpecialSalesPage />} />
           <Route path="/memo" element={<MemoReturnPage />} />
           <Route path="/logistics" element={<LogisticsPage />} />
+          <Route path="/reports" element={<ReportsPage />} />
           <Route path="/sim" element={<SimPage />} />
           <Route path="*" element={<div className="text-sm text-slate-500">Halaman tidak ada</div>} />
         </Routes>
