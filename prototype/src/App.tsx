@@ -1,6 +1,7 @@
 import { HashRouter, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { DashboardPage } from "./pages/DashboardPage";
+import { LogisticsPage } from "./pages/LogisticsPage";
 import { MasterPage } from "./pages/MasterPage";
 import { MemoReturnPage } from "./pages/MemoReturnPage";
 import { OrgPage } from "./pages/OrgPage";
@@ -21,6 +22,7 @@ export default function App() {
           <Route path="/sales" element={<SalesStandardPage />} />
           <Route path="/special" element={<SpecialSalesPage />} />
           <Route path="/memo" element={<MemoReturnPage />} />
+          <Route path="/logistics" element={<LogisticsPage />} />
           <Route path="/sim" element={<SimPage />} />
           <Route path="*" element={<div className="text-sm text-slate-500">Halaman tidak ada</div>} />
         </Routes>

@@ -9,6 +9,7 @@ const nav = [
   { to: "/sales", label: "Sales F3" },
   { to: "/special", label: "F4 STO/Exp" },
   { to: "/memo", label: "F5 Memo" },
+  { to: "/logistics", label: "F6 Logistik" },
   { to: "/sim", label: "Sim" },
 ];
 
@@ -23,7 +24,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <div className="w-8 h-8 rounded bg-emerald-600 text-white grid place-items-center font-bold">SG</div>
             <div>
               <div className="font-semibold leading-none">SGG SAP SD — Prototipe</div>
-              <div className="text-xs text-slate-500">Dummy data · Fase 0→5 · github.io</div>
+              <div className="text-xs text-slate-500">Dummy data · Fase 0→6 · github.io</div>
             </div>
           </div>
           <div className="flex items-center gap-2 text-sm">
@@ -51,7 +52,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </header>
       <main className="max-w-6xl mx-auto px-4 py-6">{children}</main>
       <footer className="max-w-6xl mx-auto px-4 py-6 text-xs text-slate-400">
-        Sumber: <code>project_spec.md</code> (DOC-1/2/3) · Plan: <code>plan-prototype.md</code> Fase 5 · Semua nomor sesuai Lampiran A
+        Sumber: <code>project_spec.md</code> (DOC-1/2/3) · Plan: <code>plan-prototype.md</code> Fase 6 · Semua nomor sesuai Lampiran A
       </footer>
     </div>
   );
