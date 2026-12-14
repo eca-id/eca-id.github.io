@@ -6,7 +6,8 @@ const nav = [
   { to: "/org", label: "Org Structure" },
   { to: "/master", label: "Master Data" },
   { to: "/rules", label: "Rules Fase 2" },
-  { to: "/sim", label: "Simulasi SO→DO" },
+  { to: "/sales", label: "Sales Std Fase 3" },
+  { to: "/sim", label: "Sim SO→DO" },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -20,7 +21,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <div className="w-8 h-8 rounded bg-emerald-600 text-white grid place-items-center font-bold">SG</div>
             <div>
               <div className="font-semibold leading-none">SGG SAP SD — Prototipe</div>
-              <div className="text-xs text-slate-500">Dummy data · Fase 0→2 · github.io</div>
+              <div className="text-xs text-slate-500">Dummy data · Fase 0→3 · github.io</div>
             </div>
           </div>
           <div className="flex items-center gap-2 text-sm">
@@ -48,7 +49,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </header>
       <main className="max-w-6xl mx-auto px-4 py-6">{children}</main>
       <footer className="max-w-6xl mx-auto px-4 py-6 text-xs text-slate-400">
-        Sumber: <code>project_spec.md</code> (DOC-1/2/3) · Plan: <code>plan-prototype.md</code> Fase 2 · Semua nomor sesuai Lampiran A
+        Sumber: <code>project_spec.md</code> (DOC-1/2/3) · Plan: <code>plan-prototype.md</code> Fase 3 · Semua nomor sesuai Lampiran A
       </footer>
     </div>
   );
