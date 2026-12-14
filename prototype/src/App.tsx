@@ -6,6 +6,7 @@ import { OrgPage } from "./pages/OrgPage";
 import { RulesPage } from "./pages/RulesPage";
 import { SalesStandardPage } from "./pages/SalesStandardPage";
 import { SimPage } from "./pages/SimPage";
+import { SpecialSalesPage } from "./pages/SpecialSalesPage";
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
           <Route path="/master" element={<MasterPage />} />
           <Route path="/rules" element={<RulesPage />} />
           <Route path="/sales" element={<SalesStandardPage />} />
+          <Route path="/special" element={<SpecialSalesPage />} />
           <Route path="/sim" element={<SimPage />} />
           <Route path="*" element={<div className="text-sm text-slate-500">Halaman tidak ada</div>} />
         </Routes>
