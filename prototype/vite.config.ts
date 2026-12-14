@@ -3,8 +3,8 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
-// prototype will be served at https://eca-id.github.io/prototype/
+// prototype is now the main site at https://eca-id.github.io/
 export default defineConfig({
-  base: '/prototype/',
+  base: '/',
   plugins: [react(), tailwindcss()],
 })

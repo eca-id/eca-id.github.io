@@ -1,4 +1,4 @@
-name: Deploy site + SGG prototype to GitHub Pages
+name: Deploy SGG prototype to GitHub Pages (root)
 
 on:
   push:
@@ -32,22 +32,10 @@ jobs:
           npm ci
           npm run build
 
-      - name: Assemble site (portal + prototype)
-        run: |
-          rm -rf site
-          mkdir -p site
-          # copy portal (root) excluding prototype source and node_modules
-          rsync -av --exclude='prototype' --exclude='node_modules' --exclude='.git' --exclude='site' --exclude='.DS_Store' ./ site/
-          # copy built prototype to /prototype/
-          mkdir -p site/prototype
-          cp -a prototype/dist/* site/prototype/
-          echo "Site assembled:"
-          ls -R site | head -n 100
-
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: prototype/dist
 
   deploy:
     environment:
