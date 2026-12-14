@@ -1,0 +1,62 @@
+{
+  "note": "12 field Vehicle Master §4.2 — Equipment di PM, termasuk kontainer",
+  "fields": ["Vehicle ID", "Vehicle Type", "Mode of Transport", "Trayek", "Capacity", "Nama Ekspeditur", "RFID Number", "Nama Supir", "Warna Plat Nomor", "Status Kepemilikan", "Nomor STNK", "Nomor Rangka Mesin"],
+  "vehicles": [
+    {
+      "vehicleId": "TRK-001",
+      "vehicleType": "Tronton Panjang",
+      "mot": "304",
+      "trayek": "Gresik - Surabaya",
+      "capacity": 30,
+      "ekspeditur": "PT Logistik Semen Gresik",
+      "rfid": "RFID-100001",
+      "supir": "Budi Santoso",
+      "warnaPlat": "Kuning",
+      "statusMilik": "Milik Ekspeditur",
+      "noSTNK": "STNK-001-2024",
+      "noRangka": "RKA-001",
+      "note": "VEH-P01"
+    },
+    {
+      "vehicleId": "TRK-002",
+      "vehicleType": "Truck 3/4",
+      "mot": "101",
+      "trayek": "Padang - Medan",
+      "capacity": 8,
+      "ekspeditur": "PT Padang Transport",
+      "rfid": "RFID-100002",
+      "supir": "Siti Rahayu",
+      "warnaPlat": "Hitam",
+      "statusMilik": "Sewa",
+      "noSTNK": "STNK-002-2024",
+      "noRangka": "RKA-002"
+    },
+    {
+      "vehicleId": "KPL-001",
+      "vehicleType": "Voyage Charter Curah",
+      "mot": "402",
+      "trayek": "Gresik - Makassar (Laut)",
+      "capacity": 5000,
+      "ekspeditur": "PT Pelayaran Tonasa",
+      "rfid": null,
+      "supir": "Kapten Anwar",
+      "warnaPlat": null,
+      "statusMilik": "Charter",
+      "noSTNK": null,
+      "noRangka": "IMO-12345",
+      "note": "VEH-E01 Kapal tanpa RFID/STNK boleh kosong [ASUMSI]"
+    }
+  ],
+  "motOptions": [
+    { "code": "101", "name": "Truck 3/4 8t (Loosing Truk)" },
+    { "code": "304", "name": "Tronton Panjang 30t (Truk Darat)" },
+    { "code": "402", "name": "Voyage Charter Curah (Kapal)" },
+    { "code": "403", "name": "Time Charter (Kapal) — freight per hari tidak masuk shipment cost (SHC-E01)" }
+  ],
+  "validation": {
+    "VEH-N01": "Vehicle ID / plat duplikat → batal",
+    "VEH-N02": "RFID duplikat → tolak [ASUMSI unik]",
+    "VEH-N03": "MOT tidak ada → tolak",
+    "VEH-E03": "Kapasitas > tipe MOT → warning/ditolak [ASUMSI]"
+  }
+}

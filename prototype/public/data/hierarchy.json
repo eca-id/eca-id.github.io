@@ -1,0 +1,15 @@
+{
+  "note": "Product Hierarchy 9 digit §4.5 — hanya level 3 boleh di material [ASUMSI PHI-E02]",
+  "hierarchies": [
+    { "code": "100110100", "desc": "Semen OPC Curah", "levels": ["100 Semen", "110 OPC", "100 Curah"] },
+    { "code": "100110200", "desc": "Semen OPC Bag", "levels": ["100 Semen", "110 OPC", "200 Bag"] },
+    { "code": "100110250", "desc": "Semen OPC Jumbo", "levels": ["100 Semen", "110 OPC", "250 Jumbo"] },
+    { "code": "100200100", "desc": "Terak Curah", "levels": ["200 Terak", "200 Terak", "100 Curah"] },
+    { "code": "100200250", "desc": "Terak Jumbo", "levels": ["200 Terak", "200 Terak", "250 Jumbo"] },
+    { "code": "300300320", "desc": "Kantong 3 Ply", "levels": ["300 Non Core", "300 Kantong", "320 3 Ply"] }
+  ],
+  "invalidExamples": [
+    { "code": "200200200", "desc": "Terak Bag — tidak ada di tabel → PHI-N01 ditolak" },
+    { "code": "100110200_typo", "desc": "Type II Jumbp → dikoreksi Jumbo saat konversi (PHI-E01)" }
+  ]
+}
