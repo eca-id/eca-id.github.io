@@ -3,6 +3,7 @@ import { Layout } from "./components/Layout";
 import { DashboardPage } from "./pages/DashboardPage";
 import { MasterPage } from "./pages/MasterPage";
 import { OrgPage } from "./pages/OrgPage";
+import { RulesPage } from "./pages/RulesPage";
 import { SimPage } from "./pages/SimPage";
 
 export default function App() {
@@ -13,6 +14,7 @@ export default function App() {
           <Route path="/" element={<DashboardPage />} />
           <Route path="/org" element={<OrgPage />} />
           <Route path="/master" element={<MasterPage />} />
+          <Route path="/rules" element={<RulesPage />} />
           <Route path="/sim" element={<SimPage />} />
           <Route path="*" element={<div className="text-sm text-slate-500">Halaman tidak ada</div>} />
         </Routes>

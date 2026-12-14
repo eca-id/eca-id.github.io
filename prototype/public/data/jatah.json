@@ -1,0 +1,18 @@
+{
+  "note": "Jatah Distributor §6.17 — kalkulasi bulanan di luar SAP, cek saat SO (§5.4). Hanya standar + bag (§6.17). Key: salesDistrict × shipTo × material",
+  "planning": [
+    { "district": "102401", "shipTo": "100100100", "material": "M-OPC-BAG-001", "month": "2025-12", "quota": 1000, "unit": "ZAK" },
+    { "district": "102401", "shipTo": "100100100", "material": "M-OPC-CURAH-001", "month": "2025-12", "quota": 0, "note": "curah tidak dicek (JTD-E03)" },
+    { "district": "120101", "shipTo": "400100100", "material": "M-OPC-BAG-001", "month": "2025-12", "quota": 500, "unit": "ZAK" }
+  ],
+  "actual": [
+    { "district": "102401", "shipTo": "100100100", "material": "M-OPC-BAG-001", "month": "2025-12", "actual": 750 },
+    { "district": "120101", "shipTo": "400100100", "material": "M-OPC-BAG-001", "month": "2025-12", "actual": 500 }
+  ],
+  "rules": {
+    "JTD-P01": "SO dalam sisa jatah → diterima, actual += qty",
+    "JTD-N01": "SO > sisa → ditolak/diblok",
+    "JTD-E01": "SO = sisa → diterima, sisa 0",
+    "JTD-E03": "SO curah/proyek/ekspor → tidak dicek"
+  }
+}

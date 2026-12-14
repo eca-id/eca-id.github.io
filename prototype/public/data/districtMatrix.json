@@ -1,0 +1,14 @@
+{
+  "note": "Matrix area penjualan §5.4(b) — pembatasan sales district per sold-to / channel",
+  "allowed": {
+    "100": ["102401", "102402", "120101"],
+    "400": ["120101", "120102"]
+  },
+  "forbidden": {
+    "100": ["120101"]
+  },
+  "example": {
+    "STD-N03": "SO untuk district yang dilarang matrix → ditolak",
+    "SO-Block": "SO dari order online lahir block need approval (§5.4)"
+  }
+}
