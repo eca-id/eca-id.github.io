@@ -1,0 +1,60 @@
+name: Deploy site + SGG prototype to GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: prototype/package-lock.json
+
+      - name: Build SGG prototype
+        working-directory: prototype
+        run: |
+          npm ci
+          npm run build
+
+      - name: Assemble site (portal + prototype)
+        run: |
+          rm -rf site
+          mkdir -p site
+          # copy portal (root) excluding prototype source and node_modules
+          rsync -av --exclude='prototype' --exclude='node_modules' --exclude='.git' --exclude='site' --exclude='.DS_Store' ./ site/
+          # copy built prototype to /prototype/
+          mkdir -p site/prototype
+          cp -a prototype/dist/* site/prototype/
+          echo "Site assembled:"
+          ls -R site | head -n 100
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

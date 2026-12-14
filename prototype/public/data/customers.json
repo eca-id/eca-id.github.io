@@ -1,0 +1,106 @@
+{
+  "accountGroups": [
+    { "code": "ZSG1", "name": "SG Distributor (sold-to)", "range": [100, 399], "assignment": "Internal" },
+    { "code": "ZSG2", "name": "SG Ship to Party", "range": [100000000, 399999999], "assignment": "Eksternal" },
+    { "code": "ZSP1", "name": "SP Distributor", "range": [400, 699], "assignment": "Internal" },
+    { "code": "ZSP2", "name": "SP Ship to Party", "range": [400000000, 699999999], "assignment": "Eksternal" },
+    { "code": "ZST1", "name": "ST Distributor", "range": [700, 999], "assignment": "Internal" },
+    { "code": "ZST2", "name": "ST Ship to Party", "range": [700000000, 999999999], "assignment": "Eksternal" },
+    { "code": "ZTRA", "name": "SGG Stock Transfer & InterCompany", "range": [1000, 9999], "assignment": "Eksternal" }
+  ],
+  "customers": [
+    {
+      "id": "100",
+      "accountGroup": "ZSG1",
+      "name": "PT Distributor Gresik Utama",
+      "salesAreas": ["2000/10/20"],
+      "salesOffice": "1024",
+      "salesDistrict": "102401",
+      "salesGroup": "100",
+      "customerGroup": "01",
+      "priceList": "2",
+      "creditLimit": 5000000000,
+      "status": "active",
+      "shipTos": ["100100100", "100100200"]
+    },
+    {
+      "id": "100100100",
+      "accountGroup": "ZSG2",
+      "name": "Toko Semen Gresik - Gresik Kota",
+      "soldTo": "100",
+      "pattern": "XXXYYYZZZ = 100-100-100",
+      "salesDistrict": "102401",
+      "status": "active"
+    },
+    {
+      "id": "100100200",
+      "accountGroup": "ZSG2",
+      "name": "Toko Semen Gresik - Tuban",
+      "soldTo": "100",
+      "pattern": "100-100-200",
+      "status": "active"
+    },
+    {
+      "id": "400",
+      "accountGroup": "ZSP1",
+      "name": "PT Distributor Padang Jaya",
+      "salesAreas": ["3000/10/20", "3000/30/10"],
+      "salesOffice": "1012",
+      "salesDistrict": "120101",
+      "salesGroup": "200",
+      "customerGroup": "01",
+      "priceList": "2",
+      "creditLimit": 3000000000,
+      "status": "active"
+    },
+    {
+      "id": "700",
+      "accountGroup": "ZST1",
+      "name": "PT Distributor Tonasa Makmur",
+      "salesAreas": ["4000/10/20"],
+      "salesOffice": "1036",
+      "salesDistrict": "160101",
+      "salesGroup": "300",
+      "customerGroup": "01",
+      "priceList": "2",
+      "creditLimit": 4000000000,
+      "status": "active"
+    },
+    {
+      "id": "1005",
+      "accountGroup": "ZTRA",
+      "name": "Plant Tonasa (STO/Interco)",
+      "salesAreas": ["2000/20/10"],
+      "status": "active"
+    },
+    {
+      "id": "150",
+      "accountGroup": "ZSG1",
+      "name": "PT Distributor Blocked (test CUS-N04)",
+      "salesAreas": ["2000/10/20"],
+      "salesOffice": "1024",
+      "salesDistrict": "102401",
+      "salesGroup": "100",
+      "status": "blocked",
+      "note": "CUS-N04: SO untuk customer blocked harus ditolak"
+    },
+    {
+      "id": "399",
+      "accountGroup": "ZSG1",
+      "name": "Boundary 399 (CUS-E01 upper ZSG1)",
+      "status": "active"
+    },
+    {
+      "id": "1000",
+      "accountGroup": "ZTRA",
+      "name": "Boundary 1000 ZTRA lower",
+      "status": "active"
+    }
+  ],
+  "validationRules": {
+    "CUS-N01": "duplicate nomor/nama → batal create",
+    "CUS-N02": "nomor di luar range account group → ditolak",
+    "CUS-N03": "ship-to harus milik sold-to (channel distribusi)",
+    "CUS-E01": "batas range 100/399/400/999/1000/9999 diterima, 99/10000 ditolak"
+  }
+}

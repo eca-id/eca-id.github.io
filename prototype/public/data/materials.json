@@ -1,0 +1,70 @@
+{
+  "productHierarchy": {
+    "note": "Kode 9 digit: Group(3)+Type(3)+Kemasan(3). Contoh 100110200 = Semen(100)+OPC(110)+Bag(200)",
+    "groups": [
+      { "code": "100", "name": "Semen" },
+      { "code": "200", "name": "Terak" },
+      { "code": "300", "name": "Non Core (Kantong)" }
+    ],
+    "types": [
+      { "code": "110", "name": "OPC", "group": "100" },
+      { "code": "120", "name": "PPC", "group": "100" },
+      { "code": "130", "name": "PCC", "group": "100" },
+      { "code": "200", "name": "Terak", "group": "200" },
+      { "code": "300", "name": "Kantong", "group": "300" }
+    ],
+    "packagings": [
+      { "code": "100", "name": "Curah" },
+      { "code": "200", "name": "Bag" },
+      { "code": "250", "name": "Jumbo" },
+      { "code": "320", "name": "3 Ply (Kantong)" }
+    ]
+  },
+  "materials": [
+    {
+      "code": "M-OPC-BAG-001",
+      "desc": "OPC Bag 50kg",
+      "hierarchy": "100110200",
+      "division": "20",
+      "aagMaterial": "01",
+      "taxMaterial": "1",
+      "baseUom": "ZAK",
+      "note": "PHI-P01 valid, dipakai retail"
+    },
+    {
+      "code": "M-OPC-CURAH-001",
+      "desc": "OPC Curah",
+      "hierarchy": "100110100",
+      "division": "10",
+      "aagMaterial": "01",
+      "taxMaterial": "1",
+      "baseUom": "TON"
+    },
+    {
+      "code": "M-TERAK-CURAH-001",
+      "desc": "Terak Curah",
+      "hierarchy": "100200100",
+      "division": "30",
+      "aagMaterial": "02",
+      "taxMaterial": "1",
+      "baseUom": "TON",
+      "note": "Terak hanya Curah & Jumbo, tanpa Bag (PHI-N01)"
+    },
+    {
+      "code": "M-KANTONG-3PLY",
+      "desc": "Kantong Semen 3 Ply",
+      "hierarchy": "300300320",
+      "division": "90",
+      "aagMaterial": "03",
+      "taxMaterial": "0",
+      "baseUom": "PCS",
+      "note": "No tax material"
+    }
+  ],
+  "aagCustomer": {
+    "01": "Domestic Third Party Revenues",
+    "02": "Domestic Affco Revenues",
+    "03": "Export Third Party Revenues",
+    "04": "Export Affco Revenues"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "salesOrganizations": [
+    { "code": "2000", "name": "Semen Gresik", "companyCode": "2000", "desc": "SG" },
+    { "code": "3000", "name": "Semen Padang", "companyCode": "3000", "desc": "SP" },
+    { "code": "4000", "name": "Semen Tonasa", "companyCode": "4000", "desc": "ST" }
+  ],
+  "distributionChannels": [
+    { "code": "10", "name": "Distributor" },
+    { "code": "20", "name": "Stock Transfer" },
+    { "code": "30", "name": "Export" },
+    { "code": "40", "name": "Inter Company Sales" },
+    { "code": "50", "name": "Direct Selling (Project)" }
+  ],
+  "divisions": [
+    { "code": "10", "name": "Semen Curah" },
+    { "code": "20", "name": "Semen Bag" },
+    { "code": "30", "name": "Terak / Klinker" },
+    { "code": "90", "name": "Lainnya (Kantong)" }
+  ],
+  "salesAreasNote": "60 kombinasi = 3 salesOrg × 5 channel × 4 division. Semua sales org memiliki kombinasi yang sama [ORG-04].",
+  "salesOffices": [
+    { "code": "1010", "province": "Aceh" },
+    { "code": "1011", "province": "Sumatera Utara" },
+    { "code": "1012", "province": "Sumatera Barat" },
+    { "code": "1013", "province": "Riau" },
+    { "code": "1014", "province": "Jambi" },
+    { "code": "1015", "province": "Sumatera Selatan" },
+    { "code": "1016", "province": "Bengkulu" },
+    { "code": "1017", "province": "Lampung" },
+    { "code": "1018", "province": "Kep. Bangka Belitung" },
+    { "code": "1019", "province": "Kep. Riau" },
+    { "code": "1020", "province": "DKI Jakarta" },
+    { "code": "1021", "province": "Jawa Barat" },
+    { "code": "1022", "province": "Jawa Tengah" },
+    { "code": "1023", "province": "DI Yogyakarta" },
+    { "code": "1024", "province": "Jawa Timur" },
+    { "code": "1025", "province": "Banten" },
+    { "code": "1026", "province": "Bali" },
+    { "code": "1027", "province": "NTB" },
+    { "code": "1028", "province": "NTT" },
+    { "code": "1029", "province": "Kalimantan Barat" },
+    { "code": "1030", "province": "Kalimantan Tengah" },
+    { "code": "1031", "province": "Kalimantan Selatan" },
+    { "code": "1032", "province": "Kalimantan Timur" },
+    { "code": "1033", "province": "Kalimantan Utara" },
+    { "code": "1034", "province": "Sulawesi Utara" },
+    { "code": "1035", "province": "Sulawesi Tengah" },
+    { "code": "1036", "province": "Sulawesi Selatan" },
+    { "code": "1037", "province": "Sulawesi Tenggara" },
+    { "code": "1038", "province": "Gorontalo" },
+    { "code": "1039", "province": "Maluku" },
+    { "code": "1040", "province": "Maluku Utara" },
+    { "code": "1041", "province": "Papua" }
+  ],
+  "salesDistricts_sample": [
+    { "code": "223002", "name": "Sukaraja", "office": "1023", "note": "duplikat nama E01" },
+    { "code": "225003", "name": "Sukaraja", "office": "1025", "note": "duplikat nama E01" },
+    { "code": "301001", "name": "Banjarmasin", "office": "1031", "note": "Kab Banjarmasin" },
+    { "code": "151008", "name": "Kab. Batanghari", "office": "1014", "note": "format kacau E02 ternormalisasi" },
+    { "code": "301014", "name": "MUARA TAWEH", "office": "1030", "note": "case berbeda E05" },
+    { "code": "311016", "name": "MUARA TEWEH", "office": "1031", "note": "case berbeda E05" },
+    { "code": "101001", "name": "Banda Aceh", "office": "1010" },
+    { "code": "102401", "name": "Gresik", "office": "1024" },
+    { "code": "120101", "name": "Padang", "office": "1012" },
+    { "code": "160101", "name": "Makassar", "office": "1036" }
+  ],
+  "salesGroups": [
+    { "code": "100", "name": "Gresik", "salesOrg": "2000" },
+    { "code": "200", "name": "Padang", "salesOrg": "3000" },
+    { "code": "300", "name": "Tonasa", "salesOrg": "4000" }
+  ],
+  "shippingPoints": [
+    { "code": "2401", "name": "Pabrik Gresik", "type": "Pabrik", "company": "SG", "plants": ["2401"], "note": "11 conveyor" },
+    { "code": "2402", "name": "Pelabuhan Gresik", "type": "Pelabuhan/Transhipment", "company": "SG" },
+    { "code": "2403", "name": "Pabrik Tuban", "type": "Pabrik", "company": "SG", "plants": ["2403"], "note": "28 conveyor" },
+    { "code": "2601", "name": "GP Semarang", "type": "GP", "company": "SG" },
+    { "code": "3401", "name": "Pabrik Indarung", "type": "Pabrik", "company": "SP", "plants": ["3401"], "note": "41 conveyor (11 bag/jumbo +30 curah)" },
+    { "code": "3601", "name": "GP Medan", "type": "GP", "company": "SP" },
+    { "code": "3802", "name": "Pelabuhan Teluk Bayur", "type": "Pelabuhan/Transhipment", "company": "SP" },
+    { "code": "4401", "name": "Pabrik Tonasa", "type": "Pabrik", "company": "ST", "plants": ["4401"], "note": "21 conveyor" },
+    { "code": "4601", "name": "GP Makassar", "type": "GP", "company": "ST" },
+    { "code": "4802", "name": "Pelabuhan Biringkassi", "type": "Pelabuhan/Transhipment", "company": "ST" }
+  ],
+  "transportationPlanningPointsNote": "62 TPP = 62 Shipping Point (kode identik) [ORG-10]",
+  "meta": {
+    "totalShippingPoints": 62,
+    "sampleShown": 10,
+    "districtTotal": "ratusan (sample 10 ditampilkan untuk demo E01-E05)"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "note": "Lampiran A — satu tipe dokumen untuk seluruh sales area, interval dipecah per company SP/SG/ST (enhancement #2)",
+  "ranges": [
+    {
+      "doc": "SO Standar ZOR",
+      "total": "11000000-29999999",
+      "SP": "11000000-16999999",
+      "SG": "17000000-23999999",
+      "ST": "24000000-29999999"
+    },
+    {
+      "doc": "SO Ekspor ZEX",
+      "total": "11000000-29999999",
+      "SP": "17000000-23999999",
+      "SG": "11000000-16999999",
+      "ST": "24000000-29999999",
+      "note": "Terbalik vs ZOR (temuan §12 #1)"
+    },
+    {
+      "doc": "Delivery ZLF/ZLFE/ZNL/ZNLC",
+      "total": "70000000-79999999",
+      "SP": "70000000-73999999",
+      "SG": "74000000-76999999",
+      "ST": "77000000-79999999"
+    },
+    {
+      "doc": "Shipment ZSD/ZSL/ZSTD/ZSTL",
+      "total": "80000000-89999999",
+      "SP": "80000000-83999999",
+      "SG": "84000000-86999999",
+      "ST": "87000000-89999999"
+    },
+    {
+      "doc": "Billing ZF2/ZF2X/ZF2P/ZIV",
+      "total": "910000000-939999999",
+      "SP": "910000000-919999999",
+      "SG": "920000000-929999999",
+      "ST": "930000000-939999999"
+    },
+    {
+      "doc": "Billing ZL2/ZG2/ZRE",
+      "total": "941000000-949999999",
+      "SP": "941000000-943999999",
+      "SG": "944000000-946999999",
+      "ST": "947000000-949999999"
+    }
+  ],
+  "testBoundaries": "uji nomor pertama, terakhir, terakhir+1 harus error, dan tidak loncat ke company lain (ENH-P01/E05)"
+}

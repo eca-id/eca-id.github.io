@@ -1,0 +1,83 @@
+{
+  "structure": "Product Harga → Discount → Biaya Tambahan → Harga Jual → PPN 10% → PPh22 0.25% → Sumbangan Pihak Ke-3 → Harga Tebus Distributor",
+  "taxCodes": {
+    "A0": { "ppn": 0, "pph22": 0, "desc": "0" },
+    "A1": { "ppn": 10, "pph22": 0, "desc": "PPN 10" },
+    "A2": { "ppn": 0, "pph22": 0.25, "desc": "PPh22 0.25" },
+    "A3": { "ppn": 10, "pph22": 0.25, "desc": "PPN+PPh22" }
+  },
+  "taxDetermination": "Tax Cust (0=tanpa,1=PPN,2=PPh22,3=PPN+PPh22) × Tax Mat (0=tanpa,1=full) → kode A0-A3",
+  "accessSequence": [
+    "Level 1: PriceList / Sold-to / ShipPoint(Plant) / SalesDistrict / TOP / Incoterm / Material (paling spesifik)",
+    "Level 2: ShipPoint / SalesDistrict / TOP / Incoterm / Material",
+    "Level 3: ShipPoint / SalesDistrict / Incoterm / Material (paling umum)"
+  ],
+  "conditionRecords": [
+    {
+      "id": "PRC-L1-001",
+      "level": 1,
+      "keys": {
+        "priceList": "2",
+        "soldTo": "100",
+        "shipPoint": "2401",
+        "salesDistrict": "102401",
+        "top": "Z030",
+        "incoterm": "FOT",
+        "material": "M-OPC-BAG-001"
+      },
+      "price": 65000,
+      "validFrom": "1990-01-01",
+      "validTo": "9999-12-31",
+      "note": "PRC-P01 spesifik"
+    },
+    {
+      "id": "PRC-L2-001",
+      "level": 2,
+      "keys": {
+        "shipPoint": "2401",
+        "salesDistrict": "102401",
+        "top": "Z030",
+        "incoterm": "FOT",
+        "material": "M-OPC-BAG-001"
+      },
+      "price": 67000,
+      "validFrom": "1990-01-01",
+      "validTo": "9999-12-31",
+      "note": "Fallback PRC-P02"
+    },
+    {
+      "id": "PRC-L3-001",
+      "level": 3,
+      "keys": {
+        "shipPoint": "2401",
+        "salesDistrict": "102401",
+        "incoterm": "FOT",
+        "material": "M-OPC-BAG-001"
+      },
+      "price": 69000,
+      "validFrom": "1990-01-01",
+      "validTo": "9999-12-31",
+      "note": "Fallback paling umum"
+    },
+    {
+      "id": "PRC-PROJECT-001",
+      "level": 1,
+      "keys": {
+        "priceList": "1",
+        "soldTo": "100",
+        "shipPoint": "2401",
+        "salesDistrict": "102401",
+        "top": "Z045",
+        "incoterm": "FOT",
+        "material": "M-OPC-BAG-001"
+      },
+      "price": 62000,
+      "validFrom": "2025-01-01",
+      "validTo": "2025-12-31",
+      "note": "CGP-P01 project vs retail (price list beda)"
+    }
+  ],
+  "sumbanganPihakKe3": 500,
+  "topOptions": ["0001", "Z007", "Z030", "Z045", "ZD05"],
+  "incoterms": ["FOT", "FOB", "FRC", "CIF", "CNF"]
+}
